@@ -1,0 +1,50 @@
+{
+	// 文字列1つを受け取る
+	"stdin_single_str": {
+		"prefix": "sn:s",
+		"description": "1つの文字列を受け取る",
+		"body": [
+			"S = input()"
+		]
+	},
+	// 整数1つを受け取る
+	"stdin_single_int": {
+		"prefix": "sn:n",
+		"description": "1つの整数を受け取る",
+		"body": [
+			"N = int(input())"
+		]
+	},
+	// 小数1つを受け取る
+	"stdin_single_float": {
+		"prefix": "sn:f",
+		"description": "1つの小数を受け取る",
+		"body": [
+			"F = float(input())"
+		]
+	},
+	// 複数の文字列を受け取る
+	"stdin_multi_str": {
+		"prefix": "sn:ab",
+		"description": "2つの文字列を受け取る",
+		"body": [
+			"A, B = input().split()"
+		]
+	},
+	// 複数の整数を受け取る
+	"stdin_multi_int": {
+		"prefix": "sn:xyz",
+		"description": "２つ以上の整数を受け取る",
+		"body": [
+			"X, Y = map(int, input().split())"
+		]
+	},
+	// 複数の小数を受け取る
+	"stdin_multi_float": {
+		"prefix": "sn:hms",
+		"description": "3つの小数を受け取る",
+		"body": [
+			"H, M, S = map(float, input().split())"
+		]
+	}
+}

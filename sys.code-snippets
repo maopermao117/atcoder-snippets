@@ -1,0 +1,83 @@
+{
+	// import sys を挿入するだけのスニペット
+	"import-sys": {
+		"prefix": "sysimport",
+		"body": [
+			"import sys"
+		],
+		"description": "import sys を挿入するだけのスニペット"
+	},
+	// 標準入力をまとめて読み込む基本形
+	"sys-read-base": {
+		"prefix": "sdata",
+		"body": [
+			"data = sys.stdin.read().split()"
+		],
+		"description": "標準入力をまとめて読み込む基本形。リストの['3', '10', '20', '30']でdataに入ってる"
+	},
+	// 標準入力をまとめて読み込み、行ごとに分割
+	"sys-read-splitlines": {
+		"prefix": "syssplitlines",
+		"body": [
+			"data = sys.stdin.read().splitlines()"
+		],
+		"description": "標準入力をまとめて読み込み、行ごとに分割"
+	},
+	// 整数1個を受け取る
+	"sys-read-int": {
+		"prefix": "sysint",
+		"body": [
+			"N = int(data[0])",
+		],
+		"description": "split。整数1個を受け取る N"
+	},
+	// 整数2個を受け取る
+	"sys-read-ints": {
+		"prefix": "sysints",
+		"body": [
+			"N, M = map(int, data[:2])"
+		],
+		"description": "split。整数2個を受け取る N M"
+	},
+	// 整数列をリストにする
+	"sys-read-list": {
+		"prefix": "sysintslist",
+		"body": [
+			"## 整数をリストで受け取る.data[$:$]で範囲指定",
+			"arr = list(map(int, data[1:]))"
+		],
+		"description": "split。整数列をリストにする [1, 2, 3, 4...]"
+	},
+	// N×M の整数行列を受け取る
+	"sys-read-grid": {
+		"prefix": "sysgrid",
+		"body": [
+			"grid = []",
+			"## グリッド開始インデックス番号(NMなら2スタート,+1するかとかは吟味して)",
+			"idx = 2",
+			"## Nが行(横)、Mが列(縦)",
+			"for _ in range(N):",
+			"    row = list(map(int, data[idx:idx+M]))",
+			"    grid.append(row)",
+			"    idx += M"
+		],
+		"description": "split。N*M の整数行列を受け取る"
+	},
+	// 文字列を受け取る
+	"sys-read-str": {
+		"prefix": "sysstr",
+		"body": [
+			"S = data[0]"
+		],
+		"description": "split。文字列を受け取る"
+	},
+	// N×M の文字列グリッドを2次元リストで受け取る
+	"sys-read-nm-grid-str2d": {
+		"prefix": "sysgrid2d",
+		"body": [
+			"N, M = map(int, data[0].split())",
+			"grid = [list(row) for row in data[1:]]"
+		],
+		"description": "splitlines。N*M の文字列グリッドを2次元リストで受け取る"
+	},
+}

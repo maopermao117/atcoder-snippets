@@ -1,0 +1,107 @@
+{
+	"loop-sum-pair": {
+		"prefix": "loop-sum-pair",
+		"body": [
+			"## 2重ループで和が〇〇になる全ペア探索",
+			"## チェックトリガー",
+			"found = False",
+			"",
+			"## 条件が異なるものを使用.",
+			"for i in range(N):",
+			"    ## i<jで重複しないように(i=1に対してj=2からスタート)",
+			"    for j in range(i+1, N):",
+			"        if arr[i] + arr[j] == X:",
+			"            found = True",
+			"            break",
+			"    if found:",
+			"        break",
+			"",
+			"print('Yes' if found else 'No')"
+		],
+		"description": "典型：二重ループで全ペアを探索して、和がXになる組があるかを判定する"
+	},
+	"loop-cross-pair": {
+		"prefix": "loop-cross-pair",
+		"body": [
+			"## 2重ループで全ペア探索（積がXになるか）",
+			"found = False  ## チェックトリガー",
+			"",
+			"for i in range(N):",
+			"    ## i<jで重複しないように(i=1に対してj=2からスタート)",
+			"    for j in range(i+1, N):",
+			"        if arr[i] * arr[j] == X:",
+			"            found = True",
+			"            break",
+			"    if found:",
+			"        break",
+			"",
+			"print('Yes' if found else 'No')"
+		],
+		"description": "典型：二重ループで全ペアを探索して、積がXになる組があるかを判定する"
+	},
+	"loop-diff-abs-pair": {
+		"prefix": "loop-diff-abs-pair",
+		"body": [
+			"## 2重ループで全ペア探索（絶対差がXになるか）",
+			"found = False  ## チェックトリガー",
+			"",
+			"for i in range(N):",
+			"    ## i<jで重複しないように(i=1に対してj=2からスタート)",
+			"    for j in range(i+1, N):",
+			"        if abs(arr[i] - arr[j]) == X:",
+			"            found = True",
+			"            break",
+			"    if found:",
+			"        break",
+			"",
+			"print('Yes' if found else 'No')"
+		],
+		"description": "典型：二重ループで全ペアを探索して、絶対差がXになる組があるかを判定する"
+	},
+	"loop-diff-order-pair": {
+		"prefix": "loop-diff-order-pair",
+		"body": [
+			"## 2重ループで全ペア探索（順序ありで差がXになるか）",
+			"found = False",
+			"",
+			"for i in range(N):",
+			"    ## i<jで重複しないように(i=1に対してj=2からスタート)",
+			"    for j in range(N):",
+			"        if i == j:",
+			"            continue",
+			"        if arr[j] - arr[i] == X:",
+			"            found = True",
+			"            break",
+			"    if found:",
+			"        break",
+			"",
+			"print('Yes' if found else 'No')"
+		],
+		"description": "順序あり差：arr[j]-arr[i]==X を満たす組があるか"
+	},
+	"loop-wari-pair": {
+		"prefix": "loop-wari-pair",
+		"body": [
+			"## 2重ループで全ペア探索（割り切れるペア:順序なし, 0除外付き）",
+			"found = False",
+			"",
+			"for i in range(N):",
+			"    ## i<jで重複しないように(i=1に対してj=2からスタート)",
+			"    for j in range(i+1, N):",
+			"        ## 分割代入",
+			"        a, b = arr[i], arr[j]",
+			"        ## 順序無視のため、数値の大小比較し、分割代入",
+			"        big, small = max(a, b), min(a, b)",
+			"        ## smallが0のときはスキップ（0で割るとエラーになる）",
+			"        if small == 0:",
+			"            continue",
+			"        if big % small == 0:",
+			"            found = True",
+			"            break",
+			"    if found:",
+			"        break",
+			"print('Yes' if found else 'No')"
+		],
+		"description": "二重ループで割り切れるペアを探索する（0除外付き）"
+	}
+}
